@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Legal and data-request pages carry noindex in the page itself; they stay
+# crawlable so the links from every footer keep their value.
+
+Sitemap: https://zippyloaner.com/sitemap.xml
