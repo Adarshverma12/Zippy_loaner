@@ -216,6 +216,29 @@ o-js → js handshake on every page template**,
   not applied after the last item, so the two halves differ and the loop jumps.
 - **display:contents renders no pseudo-elements.** .hero-copy uses it on phones, so
   its scrim lives on .hero-in::before.
+- **The hero is copy-left / form-right on desktop, and form-FIRST once stacked
+  (<=980).** The markup stays copy-then-form and the stacked layout flips it with
+  `order: -1`, deliberately: the two layouts want opposite source orders and the
+  source can only have one. Keeping the copy first in the markup keeps the `<h1>`
+  ahead of the form card's `<h2>`, and the copy is text, so reordering it costs
+  nothing in the tab sequence. Note `.hero-copy` is `display:contents` below 820px,
+  so its CHILDREN are the grid items and the card must out-order kick/h1/lead at 0.
+- **Pre-existing, not introduced by the reorder:** `.facts-rail` (tabindex=0) and
+  `.hero-more` sit inside `.hero-copy` but are pushed below the card with
+  `order: 2/3`, so on phones they are reached by Tab *before* the form they appear
+  after. Fixing it properly means moving both out of `.hero-copy` to sit after the
+  card in the markup, and giving the desktop grid explicit placement.
+- **The hero scrim is left-weighted (`96deg`, .60 -> .16), because the copy is on the
+  left.** It is not decorative — it is the only thing making white text readable on
+  the photo, and the copy reflows while the photo does not. Moving the copy changes
+  which part of the photo it sits on: when the hero was briefly centred with the form
+  on top, this exact scrim left the lead at 4.44:1 against a 4.5 requirement. Always
+  re-run `scratchpad/hero_contrast.py` at 390, 900 AND 1180 after touching the hero
+  order, the photo or the scrim — there are now three scrims (base/desktop 96deg
+  left-weighted, <=980 vertical, <=820 vertical and lighter) because one value that
+  serves 900px over-darkens 390px — it samples the real pixels behind each text element, and
+  `scratchpad/fix58_scrim_tune.py` will pick the lightest scrim that still clears AA
+  with margin.
 
 ---
 

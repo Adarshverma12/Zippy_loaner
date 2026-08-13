@@ -94,7 +94,7 @@ main:focus{outline:none}
   backdrop-filter:saturate(150%) blur(10px);border-bottom:1px solid transparent;
   transition:border-color .2s ease, background .2s ease, box-shadow .2s ease;
 }
-.hd.stuck{border-bottom-color:var(--line);background:rgba(235,238,236,.94)}
+.hd.stuck{background:rgba(235,238,236,.94);box-shadow:0 6px 18px -8px rgba(18,23,27,.22)}
 .hd-in{display:flex;align-items:center;gap:20px;height:var(--hd)}
 .brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;flex:none}
 .brand .mark{width:44px;height:44px;flex:none}
@@ -300,7 +300,7 @@ main:focus{outline:none}
 
   .hd{background:transparent;border-bottom-color:transparent}
 
-  .hd.stuck{background:var(--paper);border-bottom-color:var(--line);box-shadow:0 1px 12px rgba(18,23,27,.06)}
+  .hd.stuck{background:var(--paper);box-shadow:0 6px 18px -8px rgba(18,23,27,.22)}
   .menu-btn{
     opacity:0;transform:scale(.88);pointer-events:none;
     border-color:transparent;background:transparent;
