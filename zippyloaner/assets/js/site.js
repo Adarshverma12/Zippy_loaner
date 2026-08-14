@@ -18,27 +18,46 @@
   var btn = d.getElementById('menuBtn'), nav = d.getElementById('nav'),
       scrim = d.getElementById('navScrim'), navX = d.getElementById('navClose');
   if (btn && nav) {
-    var lastNavFocus = null;
+    var lastNavFocus = null, lockY = 0;
+    var focusNoScroll = function (el) {
+      if (!el || !el.focus) return;
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+    };
     var setMenu = function (open, restoreFocus) {
       nav.classList.toggle('open', open);
       if (scrim) scrim.classList.toggle('on', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      d.body.classList.toggle('nav-lock', open);
       if (open) {
+        lockY = window.pageYOffset || d.documentElement.scrollTop || 0;
+        d.body.style.top = (-lockY) + 'px';
+        d.body.classList.add('nav-lock');
         lastNavFocus = d.activeElement;
         var first = navX || nav.querySelector('a');
 
         requestAnimationFrame(function () {
           requestAnimationFrame(function () {
-            if (first && nav.classList.contains('open')) first.focus();
+            if (first && nav.classList.contains('open')) focusNoScroll(first);
           });
         });
         setTimeout(function () {
-          if (first && nav.classList.contains('open') && !nav.contains(d.activeElement)) first.focus();
+          if (first && nav.classList.contains('open') && !nav.contains(d.activeElement)) focusNoScroll(first);
         }, 130);
-      } else if (restoreFocus && lastNavFocus && lastNavFocus.focus) {
-        lastNavFocus.focus();
+      } else {
+        d.body.classList.remove('nav-lock');
+        d.body.style.top = '';
+        var sb = d.documentElement.style.scrollBehavior;
+        d.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, lockY);
+        d.documentElement.style.scrollBehavior = sb;
+        if (restoreFocus) {
+          focusNoScroll(lastNavFocus && lastNavFocus.focus && d.contains(lastNavFocus) &&
+            !nav.contains(lastNavFocus) ? lastNavFocus : btn);
+          if (nav.contains(d.activeElement) || d.activeElement === d.body ||
+            !d.activeElement) focusNoScroll(btn);
+        } else if (nav.contains(d.activeElement) && d.activeElement.blur) {
+          d.activeElement.blur();
+        }
       }
     };
     btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true', true); });

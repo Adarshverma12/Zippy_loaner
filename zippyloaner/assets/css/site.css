@@ -32,8 +32,7 @@
   --t-sm:.953rem; --t-xs:.822rem;
 
   --wrap:1200px; --gut:22px;
-  --sec:clamp(56px, 6vw, 92px);
-  --r-xs:7px; --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:28px;
+  --sec:clamp(56px, 6vw, 92px); --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:28px;
   --hd:70px;
 
   --sh-1:0 1px 2px rgba(18,23,27,.05), 0 2px 6px rgba(18,23,27,.04);
@@ -358,7 +357,7 @@ main:focus{outline:none}
     opacity:0;visibility:hidden;transition:opacity .3s ease, visibility 0s linear .3s;
   }
   .nav-scrim.on{opacity:1;visibility:visible;transition:opacity .3s ease, visibility 0s linear 0s}
-  body.nav-lock{overflow:hidden}
+  body.nav-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 
   body.nav-lock .hd .menu-btn{opacity:0;pointer-events:none}
   .menu-btn{display:flex}

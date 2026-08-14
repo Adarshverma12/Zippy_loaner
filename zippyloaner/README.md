@@ -272,18 +272,27 @@ go sub-pixel below ~40px and were the main source of mud), art enlarged from 0.7
 
 ### The arrow
 
-It is **grey `#6B7671`**, weight 26, with a 42-unit head — deliberately not the ink of
-the Z. The colour choice is a genuine bind and was settled by rendering six candidates at
-64/44/32/24px: to read as a *different* colour from the near-black Z the arrow must be
-light, but to clear 3:1 on the citron plate it must be dark.
+It is **navy `#172554`**, weight 26, with a 42-unit head — client-specified.
+
+The colour choice here is a genuine bind, and this value resolves it one way rather than
+splitting the difference: to read as a *different* colour from the near-black Z the arrow
+wants to be light, but to stand out on the citron plate it wants to be dark.
 
 | | vs plate | vs the Z | |
 |---|---|---|---|
 | `#FFFFFF` | 1.48:1 | 18.04:1 | vanishes on yellow |
-| `#7C847E` | 2.59:1 | 4.69:1 | good grey, under 3:1 |
-| **`#6B7671`** | **3.18:1** | **3.83:1** | **chosen — the only one that clears both** |
-| `#59636B` | 4.14:1 | 2.94:1 | fine, less separation from the Z |
-| `#39434B` | 6.81:1 | 1.79:1 | reads as black; the change disappears |
+| `#6B7671` | 3.18:1 | 3.83:1 | the previous grey — the balanced compromise |
+| **`#172554`** | **9.91:1** | **1.23:1** | **current — very strong on the plate** |
+
+Because it is close to the Z in *tone*, separation at large sizes comes from **hue**
+(blue against neutral black), which works down to about 32px. At 16px — the smallest
+favicon frame — the arrow and the Z merge into one dark shape. That is the accepted
+trade for how strongly it reads on the tile everywhere else.
+
+**The dark lockup keeps its own arrow (`#4A5359`).** `og.png` sits on a near-black panel
+where `#172554` would measure about 1.2:1 and disappear. Same element, opposite
+background, so it cannot carry the same value — change one and you must think about the
+other separately.
 
 ### The arrow animates on load
 

@@ -63,9 +63,9 @@
         <svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
           <rect width="512" height="512" rx="115" fill="#C9E01C" />
           <g transform="translate(25.6,100.6) scale(1.3877)">
-            <path class="zl-tail" d="M78 150 C140 226 266 216 306 126" fill="none" stroke="#6B7671" stroke-width="26"
+            <path class="zl-tail" d="M78 150 C140 226 266 216 306 126" fill="none" stroke="#172554" stroke-width="26"
               stroke-linecap="round" />
-            <path class="zl-head" d="M323.1 87.6 L330.1 142.2 L277.9 119.0 Z" fill="#6B7671" />
+            <path class="zl-head" d="M323.1 87.6 L330.1 142.2 L277.9 119.0 Z" fill="#172554" />
             <path d="M96 8 L272 8 L272 54 L188 130 L272 130 L272 176 L96 176 L96 130 L180 54 L96 54 Z" fill="#12171B"
               transform="skewX(-9) translate(20,0)" />
           </g>
@@ -147,7 +147,7 @@
           <div class="fc-head">
             <div class="fc-copy">
               <h2 id="fcTitle">One short request.<em>Better offers, your way.</em></h2>
-              <p>We connect you with lenders in our network. You choose what works for you.</p>
+              <p><span class="fc-p1">We connect you with lenders in our network.</span> <span class="fc-p2">You choose what works for you.</span></p>
             </div>
             <svg class="fc-plane" viewBox="0 0 66 58" fill="none" aria-hidden="true" focusable="false">
               <path d="M4 50C17 52 32 46 40 29" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -390,6 +390,10 @@
         </div>
 
         <div class="ask rv">
+          <div class="ask-copy">
+            <h3 id="ctrlH">You can ask us to</h3>
+            <p>You do not need to have submitted a form to use these.</p>
+          </div>
           <div class="ask-stage">
             <span class="ask-curve" aria-hidden="true"></span>
             <div class="ask-phone">
@@ -694,9 +698,9 @@
             <svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
               <rect width="512" height="512" rx="115" fill="#C9E01C" />
               <g transform="translate(25.6,100.6) scale(1.3877)">
-                <path class="zl-tail" d="M78 150 C140 226 266 216 306 126" fill="none" stroke="#6B7671"
+                <path class="zl-tail" d="M78 150 C140 226 266 216 306 126" fill="none" stroke="#172554"
                   stroke-width="26" stroke-linecap="round" />
-                <path class="zl-head" d="M323.1 87.6 L330.1 142.2 L277.9 119.0 Z" fill="#6B7671" />
+                <path class="zl-head" d="M323.1 87.6 L330.1 142.2 L277.9 119.0 Z" fill="#172554" />
                 <path d="M96 8 L272 8 L272 54 L188 130 L272 130 L272 176 L96 176 L96 130 L180 54 L96 54 Z"
                   fill="#12171B" transform="skewX(-9) translate(20,0)" />
               </g>
@@ -807,27 +811,46 @@
       var btn = d.getElementById('menuBtn'), nav = d.getElementById('nav'),
         scrim = d.getElementById('navScrim'), navX = d.getElementById('navClose');
       if (btn && nav) {
-        var lastNavFocus = null;
+        var lastNavFocus = null, lockY = 0;
+        var focusNoScroll = function (el) {
+          if (!el || !el.focus) return;
+          try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+        };
         var setMenu = function (open, restoreFocus) {
           nav.classList.toggle('open', open);
           if (scrim) scrim.classList.toggle('on', open);
           btn.setAttribute('aria-expanded', String(open));
           btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-          d.body.classList.toggle('nav-lock', open);
           if (open) {
+            lockY = window.pageYOffset || d.documentElement.scrollTop || 0;
+            d.body.style.top = (-lockY) + 'px';
+            d.body.classList.add('nav-lock');
             lastNavFocus = d.activeElement;
             var first = navX || nav.querySelector('a');
 
             requestAnimationFrame(function () {
               requestAnimationFrame(function () {
-                if (first && nav.classList.contains('open')) first.focus();
+                if (first && nav.classList.contains('open')) focusNoScroll(first);
               });
             });
             setTimeout(function () {
-              if (first && nav.classList.contains('open') && !nav.contains(d.activeElement)) first.focus();
+              if (first && nav.classList.contains('open') && !nav.contains(d.activeElement)) focusNoScroll(first);
             }, 130);
-          } else if (restoreFocus && lastNavFocus && lastNavFocus.focus) {
-            lastNavFocus.focus();
+          } else {
+            d.body.classList.remove('nav-lock');
+            d.body.style.top = '';
+            var sb = d.documentElement.style.scrollBehavior;
+            d.documentElement.style.scrollBehavior = 'auto';
+            window.scrollTo(0, lockY);
+            d.documentElement.style.scrollBehavior = sb;
+            if (restoreFocus) {
+              focusNoScroll(lastNavFocus && lastNavFocus.focus && d.contains(lastNavFocus) &&
+                !nav.contains(lastNavFocus) ? lastNavFocus : btn);
+              if (nav.contains(d.activeElement) || d.activeElement === d.body ||
+                !d.activeElement) focusNoScroll(btn);
+            } else if (nav.contains(d.activeElement) && d.activeElement.blur) {
+              d.activeElement.blur();
+            }
           }
         };
         btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true', true); });

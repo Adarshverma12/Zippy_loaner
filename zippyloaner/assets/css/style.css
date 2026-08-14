@@ -51,7 +51,6 @@
       --wrap: 1200px;
       --gut: 22px;
       --sec: clamp(66px, 7.4vw, 112px);
-      --r-xs: 7px;
       --r-sm: 10px;
       --r: 14px;
       --r-lg: 20px;
@@ -297,13 +296,6 @@
       background: var(--card);
       border-color: var(--ink);
       color: var(--ink)
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--r-lg);
-      box-shadow: var(--sh-1)
     }
 
     .dark {
@@ -784,7 +776,7 @@
 
     .fc-head p {
       font-size: var(--t-sm);
-      color: var(--on-dark-mut);
+      color: #fff;
       margin-top: 9px;
       line-height: 1.5;
       max-width: 32ch
@@ -806,12 +798,21 @@
 
     .fc-secure {
       display: flex;
-      align-items: flex-start;
+      justify-content: center;
+      align-items: center;
       gap: 9px;
-      padding: 14px 22px 20px;
+      padding: 2px 14px 20px;
       font-size: var(--t-fine);
       line-height: 1.5;
-      color: var(--on-dark-mut);
+      color: var(--on-dark);
+    }
+
+    .fc-secure span {
+      white-space: nowrap;
+      font-size: clamp(.64rem, 3.1vw, .8rem);
+      background: rgba(10, 14, 16, .62);
+      border-radius: 999px;
+      padding: 6px 13px;
     }
 
     .fc-secure svg {
@@ -831,7 +832,8 @@
     }
 
     .form-mount {
-      position: relative
+      position: relative;
+      min-height: 168px
     }
 
     #formStall {
@@ -1280,7 +1282,6 @@
     .data {
       padding-block: var(--sec)
     }
-.data-in{display:grid;gap:clamp(26px,3.4vw,40px)}
 .stmt{
   margin-top:30px;background:var(--card);border:1px solid var(--line);
   border-left:3px solid var(--citron);border-radius:var(--r);
@@ -1336,24 +1337,6 @@
 .notif a:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
 .nf-ico{width:26px;height:26px;border-radius:8px;background:var(--citron);display:block}
 .notif svg{width:15px;height:15px;color:var(--olive)}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     .faq {
       padding-block: var(--sec);
@@ -2382,6 +2365,28 @@
       outline-color: var(--citron)
     }
 
+    @media (min-width:1300px) {
+
+      .hero::before {
+        background:
+          radial-gradient(60% 60% at 10% 4%, rgba(201, 224, 28, .14), transparent 64%),
+          linear-gradient(96deg,
+            rgba(10, 14, 16, .60) 0%,
+            rgba(10, 14, 16, .52) 38%,
+            rgba(11, 15, 17, .36) 66%,
+            rgba(12, 17, 19, .16) 100%),
+          linear-gradient(90deg,
+            #12181A 0,
+            rgba(18, 24, 26, .82) 8%,
+            rgba(18, 24, 26, 0) 28%,
+            rgba(18, 24, 26, 0) 72%,
+            rgba(18, 24, 26, .82) 92%,
+            #12181A 100%),
+          url('../img/hero-bg-wide.webp') 50% 34% / auto 122% no-repeat,
+          linear-gradient(#12181A, #12181A);
+      }
+    }
+
     @media (max-width:1080px) {
       .hero-in {
         grid-template-columns: minmax(0, 1fr) minmax(340px, 430px);
@@ -2475,7 +2480,6 @@
         max-width: 440px
       }
 
-
       .cta-in {
         grid-template-columns: minmax(0, 1fr);
         gap: 26px
@@ -2490,14 +2494,6 @@
         justify-content: center;
         align-items: center;
         margin-top: 4px
-      }
-
-      .cta-clock {
-        position: static;
-        transform: none;
-        flex: none;
-        width: clamp(106px, 13vw, 146px);
-        margin-right: -24px
       }
 
       .cta-phone {
@@ -2559,7 +2555,23 @@
       }
 
       .fc-head {
-        padding: 34px 24px 28px
+        padding: 20px 20px 16px
+      }
+
+      .fc-head h2 {
+        font-size: 1.1rem;
+        line-height: 1.22
+      }
+
+      .fc-head p {
+        margin-top: 6px;
+        font-size: .84rem;
+        line-height: 1.42;
+        max-width: 24ch
+      }
+
+      .fc-head .fc-p1 {
+        display: none
       }
 
       .fc-body {
@@ -2567,7 +2579,7 @@
       }
 
       .fc-secure {
-        padding: 10px 38px 33px
+        padding: 4px 14px 26px
       }
 
       .facts-rail {
@@ -2679,8 +2691,8 @@
         position: relative;
         overflow: hidden;
         margin-top: 17px;
-        -webkit-mask-image: linear-gradient(90deg, #000 0 76%, transparent 99%);
-        mask-image: linear-gradient(90deg, #000 0 76%, transparent 99%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 76%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 76%, transparent 100%);
       }
 
       .hero-facts {
@@ -2894,6 +2906,10 @@
       }
 
       body.nav-lock {
+        position: fixed;
+        left: 0;
+        right: 0;
+        width: 100%;
         overflow: hidden
       }
 
@@ -3004,7 +3020,6 @@
   .ask-phone{width:min(258px,88%)}
   .notif a{font-size:.8rem;padding:10px 11px}
 
-
   .stmt{margin-top:22px;padding:20px 18px;border-radius:var(--r-sm)}
   .stmt-row{grid-template-columns:minmax(0,1fr);gap:5px;padding:15px 0}
   .stmt-row dd{font-size:1rem}
@@ -3090,12 +3105,6 @@
         max-height: 88vh;
         border-radius: var(--r-xl) var(--r-xl) 0 0
       }
-
-
-
-
-
-
 
       .split-art {
         max-width: none
